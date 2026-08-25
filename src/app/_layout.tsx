@@ -1,18 +1,13 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from 'expo-router';
-import * as SplashScreen from 'expo-splash-screen';
-import { useColorScheme } from 'react-native';
-
-import { AnimatedSplashOverlay } from '@/components/animated-icon';
-import AppTabs from '@/components/app-tabs';
-
-SplashScreen.preventAutoHideAsync();
-
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
-  return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <AnimatedSplashOverlay />
-      <AppTabs />
-    </ThemeProvider>
-  );
+// importando o Stack nativo do expo-router - ROTAS
+import { Stack } from 'expo-router'
+// Função principal do layout
+export default function Layout() {
+    return (
+    // retirando a visualização do cabeçalho  
+    <Stack screenOptions={{ headerShown: false }}>
+   
+    <Stack.Screen name='index'
+            options={{ title: 'Inicial' }} />
+    </Stack>
+    )
 }
